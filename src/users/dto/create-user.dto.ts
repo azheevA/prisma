@@ -18,4 +18,12 @@ export class CreateUserDto {
   @MinLength(3, { message: 'Name must be at least 3 characters long' })
   @MaxLength(50, { message: 'Name must be less 50 characters long' })
   name: string;
+
+  @ApiProperty({ example: '13123213' })
+  @IsString()
+  hash: string;
+
+  @ApiProperty({ example: '13123213' })
+  @IsString()
+  salt: string;
 }

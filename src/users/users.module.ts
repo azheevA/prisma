@@ -4,6 +4,7 @@ import { PrismaModule } from 'src/prisma/prisma.module';
 import { UserController } from './users.controller';
 
 @Module({
+  exports: [UsersService],
   imports: [PrismaModule],
   providers: [UsersService],
   controllers: [UserController],

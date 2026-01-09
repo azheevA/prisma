@@ -30,10 +30,12 @@ export class UsersService {
       orderBy,
     });
   }
-
-  async createUser(data: Prisma.UserCreateInput): Promise<User> {
+  async findByEmail(email: string): Promise<User | null> {
+    return await this.prisma.user.findFirst({ where: { email } });
+  }
+  async createUser(email: string, hash: string, salt: string) {
     return this.prisma.user.create({
-      data,
+      data: { email, hash, salt },
     });
   }
 

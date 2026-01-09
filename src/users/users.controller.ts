@@ -1,7 +1,6 @@
 import {
   Controller,
   Get,
-  Post,
   Body,
   Patch,
   Param,
@@ -10,9 +9,8 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 @ApiTags('Users')
 @Controller('users')
@@ -25,15 +23,6 @@ import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 )
 export class UserController {
   constructor(private readonly userService: UsersService) {}
-
-  @Post()
-  @ApiOkResponse({ type: CreateUserDto })
-  @ApiOperation({ summary: 'Создать всех пользователей' })
-  create(@Body() createUserDto: CreateUserDto) {
-    if (createUserDto) {
-      return this.userService.createUser(createUserDto);
-    }
-  }
 
   @Get()
   @ApiOperation({ summary: 'Получить всех пользователей' })
