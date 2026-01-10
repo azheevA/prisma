@@ -5,6 +5,7 @@ import { PrismaModule } from 'src/prisma/prisma.module';
 
 @Module({
   imports: [PrismaModule],
+  exports: [AccountService],
   controllers: [AccountController],
   providers: [AccountService],
 })

@@ -1,10 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { User, Prisma } from '../../generated/prisma/client';
+import { AccountService } from 'src/account/account.service';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private accountService: AccountService,
+  ) {}
 
   async user(
     userWhereUniqueInput: Prisma.UserWhereUniqueInput,
@@ -33,10 +37,13 @@ export class UsersService {
   async findByEmail(email: string): Promise<User | null> {
     return await this.prisma.user.findFirst({ where: { email } });
   }
-  async createUser(email: string, hash: string, salt: string) {
-    return this.prisma.user.create({
+  async createUser(email: string, hash: string, salt: string): Promise<User> {
+    const user = await this.prisma.user.create({
       data: { email, hash, salt },
     });
+    await this.accountService.create(user.id);
+
+    return user;
   }
 
   async updateUser(params: {

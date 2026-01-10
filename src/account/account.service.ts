@@ -6,6 +6,15 @@ import { Account } from 'generated/prisma/browser';
 @Injectable()
 export class AccountService {
   constructor(private prisma: PrismaService) {}
+
+  async create(userId: number): Promise<Account> {
+    return this.prisma.account.create({
+      data: {
+        ownerId: userId,
+        isBlockingEnabled: false,
+      },
+    });
+  }
   async getAccount(userId: number): Promise<Account> {
     return await this.prisma.account.findUniqueOrThrow({
       where: { ownerId: userId },
@@ -19,4 +28,3 @@ export class AccountService {
     });
   }
 }
-1:34:37
