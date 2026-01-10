@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { getSessionInfoDto, SignInBodyDto, SignUpBodyDto } from './auth.dto';
+import { GetSessionInfoDto, SignInBodyDto, SignUpBodyDto } from './auth.dto';
 import { ApiCreatedResponse, ApiOkResponse } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { CookieService } from './cookie.service';
@@ -59,10 +59,10 @@ export class AuthController {
 
   @Get('session')
   @ApiOkResponse({
-    type: getSessionInfoDto,
+    type: GetSessionInfoDto,
   })
   @UseGuards(AuthGuard)
-  getSessionInfo(@sessionInfo() session: getSessionInfoDto) {
+  getSessionInfo(@sessionInfo() session: GetSessionInfoDto) {
     return session;
   }
 }

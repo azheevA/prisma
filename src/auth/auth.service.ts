@@ -33,7 +33,7 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException();
     }
-    const hash = this.passwordServiсe.getHash(password, user.salt as string);
+    const hash = this.passwordServiсe.getHash(password, user.salt);
 
     if (hash !== user.hash) {
       throw new UnauthorizedException();

@@ -218,6 +218,7 @@ export type UserWhereInput = {
   salt?: Prisma.StringFilter<"User"> | string
   items?: Prisma.ItemListRelationFilter
   account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
+  blockList?: Prisma.XOR<Prisma.BlockListNullableScalarRelationFilter, Prisma.BlockListWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -228,6 +229,7 @@ export type UserOrderByWithRelationInput = {
   salt?: Prisma.SortOrder
   items?: Prisma.ItemOrderByRelationAggregateInput
   account?: Prisma.AccountOrderByWithRelationInput
+  blockList?: Prisma.BlockListOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -241,6 +243,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   salt?: Prisma.StringFilter<"User"> | string
   items?: Prisma.ItemListRelationFilter
   account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
+  blockList?: Prisma.XOR<Prisma.BlockListNullableScalarRelationFilter, Prisma.BlockListWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -274,6 +277,7 @@ export type UserCreateInput = {
   salt: string
   items?: Prisma.ItemCreateNestedManyWithoutAuthorInput
   account?: Prisma.AccountCreateNestedOneWithoutOwnerInput
+  blockList?: Prisma.BlockListCreateNestedOneWithoutOwnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -284,6 +288,7 @@ export type UserUncheckedCreateInput = {
   salt: string
   items?: Prisma.ItemUncheckedCreateNestedManyWithoutAuthorInput
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutOwnerInput
+  blockList?: Prisma.BlockListUncheckedCreateNestedOneWithoutOwnerInput
 }
 
 export type UserUpdateInput = {
@@ -293,6 +298,7 @@ export type UserUpdateInput = {
   salt?: Prisma.StringFieldUpdateOperationsInput | string
   items?: Prisma.ItemUpdateManyWithoutAuthorNestedInput
   account?: Prisma.AccountUpdateOneWithoutOwnerNestedInput
+  blockList?: Prisma.BlockListUpdateOneWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -303,6 +309,7 @@ export type UserUncheckedUpdateInput = {
   salt?: Prisma.StringFieldUpdateOperationsInput | string
   items?: Prisma.ItemUncheckedUpdateManyWithoutAuthorNestedInput
   account?: Prisma.AccountUncheckedUpdateOneWithoutOwnerNestedInput
+  blockList?: Prisma.BlockListUncheckedUpdateOneWithoutOwnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -416,12 +423,27 @@ export type UserUpdateOneRequiredWithoutAccountNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountInput, Prisma.UserUpdateWithoutAccountInput>, Prisma.UserUncheckedUpdateWithoutAccountInput>
 }
 
+export type UserCreateNestedOneWithoutBlockListInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlockListInput, Prisma.UserUncheckedCreateWithoutBlockListInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlockListInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBlockListNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlockListInput, Prisma.UserUncheckedCreateWithoutBlockListInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlockListInput
+  upsert?: Prisma.UserUpsertWithoutBlockListInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBlockListInput, Prisma.UserUpdateWithoutBlockListInput>, Prisma.UserUncheckedUpdateWithoutBlockListInput>
+}
+
 export type UserCreateWithoutItemsInput = {
   email: string
   name?: string | null
   hash: string
   salt: string
   account?: Prisma.AccountCreateNestedOneWithoutOwnerInput
+  blockList?: Prisma.BlockListCreateNestedOneWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutItemsInput = {
@@ -431,6 +453,7 @@ export type UserUncheckedCreateWithoutItemsInput = {
   hash: string
   salt: string
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutOwnerInput
+  blockList?: Prisma.BlockListUncheckedCreateNestedOneWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutItemsInput = {
@@ -455,6 +478,7 @@ export type UserUpdateWithoutItemsInput = {
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   salt?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.AccountUpdateOneWithoutOwnerNestedInput
+  blockList?: Prisma.BlockListUpdateOneWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutItemsInput = {
@@ -464,6 +488,7 @@ export type UserUncheckedUpdateWithoutItemsInput = {
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   salt?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.AccountUncheckedUpdateOneWithoutOwnerNestedInput
+  blockList?: Prisma.BlockListUncheckedUpdateOneWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutAccountInput = {
@@ -472,6 +497,7 @@ export type UserCreateWithoutAccountInput = {
   hash: string
   salt: string
   items?: Prisma.ItemCreateNestedManyWithoutAuthorInput
+  blockList?: Prisma.BlockListCreateNestedOneWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAccountInput = {
@@ -481,6 +507,7 @@ export type UserUncheckedCreateWithoutAccountInput = {
   hash: string
   salt: string
   items?: Prisma.ItemUncheckedCreateNestedManyWithoutAuthorInput
+  blockList?: Prisma.BlockListUncheckedCreateNestedOneWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAccountInput = {
@@ -505,6 +532,7 @@ export type UserUpdateWithoutAccountInput = {
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   salt?: Prisma.StringFieldUpdateOperationsInput | string
   items?: Prisma.ItemUpdateManyWithoutAuthorNestedInput
+  blockList?: Prisma.BlockListUpdateOneWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountInput = {
@@ -514,6 +542,61 @@ export type UserUncheckedUpdateWithoutAccountInput = {
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   salt?: Prisma.StringFieldUpdateOperationsInput | string
   items?: Prisma.ItemUncheckedUpdateManyWithoutAuthorNestedInput
+  blockList?: Prisma.BlockListUncheckedUpdateOneWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutBlockListInput = {
+  email: string
+  name?: string | null
+  hash: string
+  salt: string
+  items?: Prisma.ItemCreateNestedManyWithoutAuthorInput
+  account?: Prisma.AccountCreateNestedOneWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutBlockListInput = {
+  id?: number
+  email: string
+  name?: string | null
+  hash: string
+  salt: string
+  items?: Prisma.ItemUncheckedCreateNestedManyWithoutAuthorInput
+  account?: Prisma.AccountUncheckedCreateNestedOneWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutBlockListInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlockListInput, Prisma.UserUncheckedCreateWithoutBlockListInput>
+}
+
+export type UserUpsertWithoutBlockListInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBlockListInput, Prisma.UserUncheckedUpdateWithoutBlockListInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlockListInput, Prisma.UserUncheckedCreateWithoutBlockListInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBlockListInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBlockListInput, Prisma.UserUncheckedUpdateWithoutBlockListInput>
+}
+
+export type UserUpdateWithoutBlockListInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  salt?: Prisma.StringFieldUpdateOperationsInput | string
+  items?: Prisma.ItemUpdateManyWithoutAuthorNestedInput
+  account?: Prisma.AccountUpdateOneWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBlockListInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  salt?: Prisma.StringFieldUpdateOperationsInput | string
+  items?: Prisma.ItemUncheckedUpdateManyWithoutAuthorNestedInput
+  account?: Prisma.AccountUncheckedUpdateOneWithoutOwnerNestedInput
 }
 
 
@@ -555,6 +638,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   salt?: boolean
   items?: boolean | Prisma.User$itemsArgs<ExtArgs>
   account?: boolean | Prisma.User$accountArgs<ExtArgs>
+  blockList?: boolean | Prisma.User$blockListArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -586,6 +670,7 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.User$itemsArgs<ExtArgs>
   account?: boolean | Prisma.User$accountArgs<ExtArgs>
+  blockList?: boolean | Prisma.User$blockListArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -596,6 +681,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     items: Prisma.$ItemPayload<ExtArgs>[]
     account: Prisma.$AccountPayload<ExtArgs> | null
+    blockList: Prisma.$BlockListPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -999,6 +1085,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   items<T extends Prisma.User$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   account<T extends Prisma.User$accountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  blockList<T extends Prisma.User$blockListArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$blockListArgs<ExtArgs>>): Prisma.Prisma__BlockListClient<runtime.Types.Result.GetResult<Prisma.$BlockListPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1461,6 +1548,25 @@ export type User$accountArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   include?: Prisma.AccountInclude<ExtArgs> | null
   where?: Prisma.AccountWhereInput
+}
+
+/**
+ * User.blockList
+ */
+export type User$blockListArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BlockList
+   */
+  select?: Prisma.BlockListSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BlockList
+   */
+  omit?: Prisma.BlockListOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BlockListInclude<ExtArgs> | null
+  where?: Prisma.BlockListWhereInput
 }
 
 /**

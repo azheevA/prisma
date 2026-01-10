@@ -4,7 +4,7 @@ import { ApiOkResponse } from '@nestjs/swagger';
 import { AccountDto, PatchAccountDto } from './account.dto';
 import { AuthGuard } from 'src/auth/auth.guard';
 import { sessionInfo } from 'src/auth/session-info.decorator';
-import { getSessionInfoDto } from 'src/auth/auth.dto';
+import { GetSessionInfoDto } from 'src/auth/auth.dto';
 
 @Controller('account')
 @UseGuards(AuthGuard)
@@ -13,7 +13,7 @@ export class AccountController {
 
   @Get()
   @ApiOkResponse({ type: AccountDto })
-  getAccount(@sessionInfo() session: getSessionInfoDto): Promise<AccountDto> {
+  getAccount(@sessionInfo() session: GetSessionInfoDto): Promise<AccountDto> {
     return this.accountService.getAccount(session.id);
   }
 
@@ -21,7 +21,7 @@ export class AccountController {
   @ApiOkResponse({ type: PatchAccountDto })
   patchAccount(
     @Body() body: PatchAccountDto,
-    @sessionInfo() session: getSessionInfoDto,
+    @sessionInfo() session: GetSessionInfoDto,
   ): Promise<AccountDto> {
     return this.accountService.patchAccount(session.id, body);
   }
